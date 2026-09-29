@@ -11,14 +11,15 @@ import NotFound from "./pages/NotFound";
 import Navbar from "./components/Navbar";
 import Profile from "./pages/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Search from "./pages/Search";
 
 const App = () => {
   return (
 
     <BrowserRouter>
 
-      <Navbar/>
-      
+      <Navbar />
+
       <Routes>
         <Route
           path="/"
@@ -36,16 +37,30 @@ const App = () => {
         />
 
         <Route element={<ProtectedRoute />}>
-                    <Route
-                        path="/profile"
-                        element={<Profile />}
-                    />
-                </Route>
+          <Route
+            path="/profile"
+            element={<Profile />}
+          />
+        </Route>
 
         <Route
           path="*"
           element={<NotFound />}
         />
+
+        <Route
+          element={<ProtectedRoute />}
+        >
+          <Route
+            path="/profile"
+            element={<Profile />}
+          />
+
+          <Route
+            path="/search"
+            element={<Search />}
+          />
+        </Route>
       </Routes>
     </BrowserRouter>
   )

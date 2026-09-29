@@ -5,13 +5,20 @@ const Navbar = () => {
 
     const { user, isAuthenticated, logout } = useAuth();
     return (
-            <nav>
+        <nav>
             <Link to="/">Skill Exchange</Link>
 
             {" | "}
 
             {isAuthenticated ? (
                 <>
+
+                    <Link to="/search">
+                        Find People
+                    </Link>
+
+                    {" | "}
+
                     <Link to="/profile">
                         {user?.name || "My Profile"}
                     </Link>
