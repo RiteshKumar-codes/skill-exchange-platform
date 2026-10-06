@@ -12,6 +12,8 @@ import Navbar from "./components/Navbar";
 import Profile from "./pages/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Search from "./pages/Search";
+import Chat from "./pages/Chat";
+import Notifications from "./pages/notifications";
 
 const App = () => {
   return (
@@ -41,6 +43,16 @@ const App = () => {
             path="/profile"
             element={<Profile />}
           />
+
+          <Route
+            path="/chat"
+            element={<Chat />}
+          />
+
+          <Route
+            path="/notifications"
+            element={<Notifications />}
+          />
         </Route>
 
         <Route
@@ -51,11 +63,6 @@ const App = () => {
         <Route
           element={<ProtectedRoute />}
         >
-          <Route
-            path="/profile"
-            element={<Profile />}
-          />
-
           <Route
             path="/search"
             element={<Search />}

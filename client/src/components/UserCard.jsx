@@ -1,14 +1,34 @@
-const userCard = ({
+import { useNavigate } from "react-router-dom";
+
+const UserCard = ({
     user,
     onConnect,
     connecting
 }) => {
-    return(
+
+    const navigate = useNavigate();
+
+
+    // Open chat with selected user
+    const handleChat = () => {
+
+        navigate("/chat", {
+            state: {
+                user
+            }
+        });
+
+    };
+
+
+    return (
+
         <div className="user-card">
 
             <h3>{user.name}</h3>
 
-            <p>{user.emal}</p>
+            <p>{user.email}</p>
+
 
             {user.city && (
                 <p>{user.city}</p>
@@ -21,8 +41,11 @@ const userCard = ({
                 </p>
             )}
 
+
             {user.skillsOffered?.length > 0 && (
+
                 <div>
+
                     <strong>
                         Skills Offered:
                     </strong>
@@ -30,11 +53,16 @@ const userCard = ({
                     <p>
                         {user.skillsOffered.join(", ")}
                     </p>
+
                 </div>
+
             )}
 
+
             {user.skillsWanted?.length > 0 && (
+
                 <div>
+
                     <strong>
                         Wants to Learn:
                     </strong>
@@ -42,21 +70,39 @@ const userCard = ({
                     <p>
                         {user.skillsWanted.join(", ")}
                     </p>
+
                 </div>
+
             )}
+
+
+            {/* Connection Button */}
 
             <button
                 onClick={() => onConnect(user._id)}
                 disabled={connecting}
             >
+
                 {connecting
                     ? "Sending..."
-                    : "Send Connection"}
+                    : "Send Connection"
+                }
+
             </button>
 
-        
-        </div>
-    )
-}
 
-export default userCard;
+            {/* Chat Button */}
+
+            <button
+                onClick={handleChat}
+            >
+                Chat
+            </button>
+
+
+        </div>
+    );
+};
+
+
+export default UserCard;

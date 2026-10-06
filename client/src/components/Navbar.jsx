@@ -4,6 +4,7 @@ import { useAuth } from "../context/AuthContext";
 const Navbar = () => {
 
     const { user, isAuthenticated, logout } = useAuth();
+
     return (
         <nav>
             <Link to="/">Skill Exchange</Link>
@@ -12,9 +13,14 @@ const Navbar = () => {
 
             {isAuthenticated ? (
                 <>
-
                     <Link to="/search">
                         Find People
+                    </Link>
+
+                    {" | "}
+
+                    <Link to="/chat">
+                        Chat
                     </Link>
 
                     {" | "}
@@ -25,21 +31,31 @@ const Navbar = () => {
 
                     {" | "}
 
+                    <Link to="/notifications">
+                        🔔 Notifications
+                    </Link>
+
+                    {" | "}
+
                     <button onClick={logout}>
                         Logout
                     </button>
                 </>
             ) : (
                 <>
-                    <Link to="/login">Login</Link>
+                    <Link to="/login">
+                        Login
+                    </Link>
 
                     {" | "}
 
-                    <Link to="/register">Register</Link>
+                    <Link to="/register">
+                        Register
+                    </Link>
                 </>
             )}
         </nav>
-    )
-}
+    );
+};
 
 export default Navbar;

@@ -107,3 +107,69 @@ form {
     gap: 20px;
     margin-top: 30px;
 }
+
+.chat-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.chat-header {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+.messages {
+    height: 400px;
+    overflow-y: auto;
+    padding: 20px;
+    border: 1px solid #ddd;
+}
+
+.message {
+    max-width: 60%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    background: #f1f1f1;
+}
+
+.message.own {
+    margin-left: auto;
+    text-align: right;
+}
+
+.chat-input {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.chat-input input {
+    flex: 1;
+    padding: 10px;
+}
+
+.chat-input button {
+    padding: 10px 20px;
+}
+
+.notifications-container {
+    max-width: 700px;
+    margin: 40px auto;
+}
+
+.notification {
+    padding: 15px;
+    margin-bottom: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+}
+
+.notification.unread {
+    font-weight: bold;
+}
+
+.notification.read {
+    opacity: 0.7;
+}
