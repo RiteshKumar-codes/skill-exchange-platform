@@ -25,6 +25,12 @@ const Navbar = () => {
 
                     {" | "}
 
+                    <Link to="/sessions">
+                        Sessions
+                    </Link>
+
+                    {" | "}
+
                     <Link to="/profile">
                         {user?.name || "My Profile"}
                     </Link>

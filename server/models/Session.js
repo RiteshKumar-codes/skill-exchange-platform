@@ -14,20 +14,30 @@ const sessionSchema = new mongoose.Schema(
         },
         skill: {
             type: String,
-            required: true
+            required: true,
+            trim: true
         },
         sessionDate:{
             type:Date,
             required: true
         },
+        duration: {
+            type: Number,
+            default: 60,
+            min: 15,
+            max: 240
+        },
         status: {
             type: String,
             enum:[
+                "pending",
+                "accepted",
+                "rejected",
                 "scheduled",
                 "completed",
                 "cancelled"
             ],
-            default:"scheduled"
+            default:"pending"
         }
     },
     {

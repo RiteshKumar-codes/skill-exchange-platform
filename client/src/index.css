@@ -173,3 +173,72 @@ form {
 .notification.read {
     opacity: 0.7;
 }
+
+.sessions-container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+.session-card {
+    background: white;
+    padding: 20px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.session-card button,
+.review-form button {
+    padding: 10px 15px;
+    margin-right: 8px;
+    border: none;
+    border-radius: 6px;
+}
+
+.review-form {
+    margin-top: 15px;
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+}
+
+.review-form select,
+.review-form textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.review-form textarea {
+    min-height: 90px;
+}
+
+.error {
+    color: #b00020;
+}
+
+.success {
+    color: #16794c;
+}
+
+.booking-form {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+}
+
+.booking-form input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.booking-form button {
+    width: fit-content;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 6px;
+}

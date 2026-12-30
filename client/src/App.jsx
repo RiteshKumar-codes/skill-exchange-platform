@@ -14,6 +14,7 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import Search from "./pages/Search";
 import Chat from "./pages/Chat";
 import Notifications from "./pages/notifications";
+import Sessions from "./pages/Sessions";
 
 const App = () => {
   return (
@@ -52,6 +53,10 @@ const App = () => {
           <Route
             path="/notifications"
             element={<Notifications />}
+          />
+          <Route
+            path="/sessions"
+            element={<Sessions />}
           />
         </Route>
 

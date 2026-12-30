@@ -3,7 +3,8 @@ import { useNavigate } from "react-router-dom";
 const UserCard = ({
     user,
     onConnect,
-    connecting
+    connecting,
+    onBookSession
 }) => {
 
     const navigate = useNavigate();
@@ -98,6 +99,16 @@ const UserCard = ({
             >
                 Chat
             </button>
+
+            {onBookSession && (
+                <button
+                    onClick={() =>
+                        onBookSession(user)
+                    }
+                >
+                    Book Session
+                </button>
+            )}
 
 
         </div>

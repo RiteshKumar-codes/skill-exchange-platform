@@ -6,8 +6,10 @@ import {
 } from "../services/connectionService";
 
 import UserCard from "../components/UserCard";
+import { useNavigate } from "react-router-dom";
 
 const Search = () => {
+    const navigate = useNavigate();
 
     const [filters, setFilters] = useState({
         skill: "",
@@ -224,6 +226,13 @@ const Search = () => {
                             user={user}
                             onConnect={
                                 handleConnect
+                            }
+                            onBookSession={(selectedUser) =>
+                                navigate("/sessions", {
+                                    state: {
+                                        mentor: selectedUser
+                                    }
+                                })
                             }
                             connecting={
                                 connectingId ===
