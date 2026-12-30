@@ -28,7 +28,14 @@ const markAsRead = async(req,res) => {
            });
         }
 
+        if (notification.recipient.toString() !== req.user._id.toString()) {
+            return res.status(403).json({
+                message: "Not authorized"
+            });
+        }
+
         notification.isRead = true;
+        await notification.save();
 
         res.status(200).json({
             message: "Notification marked as read"

@@ -47,10 +47,15 @@ const Login = () => {
 
 
   return (
-    <div>
-        <h1>Login</h1>
+    <section className="auth-page">
+      <div className="auth-card">
+        <div className="auth-heading">
+          <span className="eyebrow">Welcome back</span>
+          <h1>Log in to your account</h1>
+          <p>Continue your skill exchange journey.</p>
+        </div>
 
-        <form onSubmit={handleSubmit}>
+        <form className="auth-form" onSubmit={handleSubmit}>
                 <label htmlFor="email">Email</label>
                 <input
                     id="email"
@@ -86,10 +91,11 @@ const Login = () => {
             </form>
 
             <p>
-                Dont't have an account?{" "}
+                Don&apos;t have an account?{" "}
                 <Link to="/register">Register</Link>
             </p>
-    </div>
+      </div>
+    </section>
   )
 }
 

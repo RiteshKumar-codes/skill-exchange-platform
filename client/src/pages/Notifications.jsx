@@ -66,17 +66,33 @@ const Notifications = () => {
     };
 
     if (loading) {
-        return <p>Loading notifications...</p>;
+        return (
+            <div className="page-container notifications-container">
+                <div className="page-heading">
+                    <h1>Notifications</h1>
+                </div>
+                <p>Loading notifications...</p>
+            </div>
+        );
     }
 
     if (error) {
-        return <p>{error}</p>;
+        return (
+            <div className="page-container notifications-container">
+                <p className="alert error">{error}</p>
+            </div>
+        );
     }
 
     return (
         <div className="notifications-container">
-
-            <h2>Notifications</h2>
+            <div className="page-heading">
+                <div>
+                    <span className="eyebrow">Updates</span>
+                    <h1>Notifications</h1>
+                    <p>Stay up to date with requests and activity.</p>
+                </div>
+            </div>
 
             {notifications.length === 0 ? (
                 <p>
@@ -103,9 +119,15 @@ const Notifications = () => {
                             <small>
                                 {notification.type}
                             </small>
+                            {notification.createdAt && (
+                                <time>
+                                    {new Date(notification.createdAt).toLocaleString()}
+                                </time>
+                            )}
 
                             {!notification.isRead && (
                                 <button
+                                    className="notification-read-button"
                                     onClick={() =>
                                         handleRead(
                                             notification._id

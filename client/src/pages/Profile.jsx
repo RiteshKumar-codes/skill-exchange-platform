@@ -8,7 +8,7 @@ import {
 import { useAuth } from "../context/AuthContext";
 
 const Profile = () => {
-    const { user, logout } = useAuth();
+    const { logout } = useAuth();
 
     const [profile, setProfile] = useState(null);
 
@@ -146,9 +146,11 @@ const Profile = () => {
 
     if (loading) {
         return (
-            <div>
-                <h1>My Profile</h1>
-                <p>Loading profile...</p>
+            <div className="page-container">
+                <div className="page-heading">
+                    <h1>My Profile</h1>
+                </div>
+                <div className="profile-loading">Loading profile...</div>
             </div>
         );
     }
@@ -170,112 +172,119 @@ const Profile = () => {
     }
 
     return (
-        <div className="profile-container">
-            <h1>My Profile</h1>
+        <div className="page-container profile-page">
+            <div className="page-heading">
+                <div>
+                    <span className="eyebrow">Account</span>
+                    <h1>My Profile</h1>
+                </div>
+            </div>
 
             {error && (
-                <p role="alert">
+                <p className="alert error" role="alert">
                     {error}
                 </p>
             )}
 
             {success && (
-                <p role="status">
+                <p className="alert success" role="status">
                     {success}
                 </p>
             )}
 
-            <p>
-                Email: {profile?.email}
-            </p>
+            <div className="profile-layout">
+                <aside className="profile-summary">
+                    <div className="profile-avatar">
+                        {profile?.name
+                            ?.split(" ")
+                            .map((part) => part[0])
+                            .join("")
+                            .slice(0, 2)
+                            .toUpperCase() || "ME"}
+                    </div>
+                    <h2>{profile?.name}</h2>
+                    <p>{profile?.email}</p>
+                    {profile?.city && <p className="profile-location">{profile.city}</p>}
+                    <button
+                        className="button button-danger"
+                        type="button"
+                        onClick={logout}
+                    >
+                        Sign out
+                    </button>
+                </aside>
 
-            <form onSubmit={handleSubmit}>
+                <form className="profile-form" onSubmit={handleSubmit}>
+                    <div className="form-section">
+                        <h2>Personal information</h2>
+                        <div className="field-grid">
+                            <div className="form-field">
+                                <label htmlFor="name">Name</label>
+                                <input
+                                    id="name"
+                                    name="name"
+                                    value={formData.name}
+                                    onChange={handleChange}
+                                    required
+                                />
+                            </div>
+                            <div className="form-field">
+                                <label htmlFor="city">City</label>
+                                <input
+                                    id="city"
+                                    name="city"
+                                    value={formData.city}
+                                    onChange={handleChange}
+                                />
+                            </div>
+                        </div>
+                        <div className="form-field">
+                            <label htmlFor="bio">Bio</label>
+                            <textarea
+                                id="bio"
+                                name="bio"
+                                value={formData.bio}
+                                onChange={handleChange}
+                                rows="4"
+                            />
+                        </div>
+                    </div>
 
-                <div>
-                    <label htmlFor="name">
-                        Name
-                    </label>
+                    <div className="form-section">
+                        <h2>Skills</h2>
+                        <div className="form-field">
+                            <label htmlFor="skillsOffered">Skills I offer</label>
+                            <input
+                                id="skillsOffered"
+                                name="skillsOffered"
+                                value={formData.skillsOffered}
+                                onChange={handleChange}
+                                placeholder="JavaScript, React, Node.js"
+                            />
+                        </div>
+                        <div className="form-field">
+                            <label htmlFor="skillsWanted">Skills I want to learn</label>
+                            <input
+                                id="skillsWanted"
+                                name="skillsWanted"
+                                value={formData.skillsWanted}
+                                onChange={handleChange}
+                                placeholder="Python, AWS, Docker"
+                            />
+                        </div>
+                    </div>
 
-                    <input
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="bio">
-                        Bio
-                    </label>
-
-                    <textarea
-                        id="bio"
-                        name="bio"
-                        value={formData.bio}
-                        onChange={handleChange}
-                        rows="4"
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="city">
-                        City
-                    </label>
-
-                    <input
-                        id="city"
-                        name="city"
-                        value={formData.city}
-                        onChange={handleChange}
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="skillsOffered">
-                        Skills I Offer
-                    </label>
-
-                    <input
-                        id="skillsOffered"
-                        name="skillsOffered"
-                        value={formData.skillsOffered}
-                        onChange={handleChange}
-                        placeholder="JavaScript, React, Node.js"
-                    />
-                </div>
-
-                <div>
-                    <label htmlFor="skillsWanted">
-                        Skills I Want to Learn
-                    </label>
-
-                    <input
-                        id="skillsWanted"
-                        name="skillsWanted"
-                        value={formData.skillsWanted}
-                        onChange={handleChange}
-                        placeholder="Python, AWS, Docker"
-                    />
-                </div>
-
-                <button
-                    type="submit"
-                    disabled={saving}
-                >
-                    {saving
-                        ? "Saving..."
-                        : "Save Changes"}
-                </button>
-
-            </form>
-
-            <hr />
-
-            <button onClick={logout}>
-                Logout
-            </button>
+                    <div className="form-actions">
+                        <button
+                            className="button button-primary"
+                            type="submit"
+                            disabled={saving}
+                        >
+                            {saving ? "Saving..." : "Save changes"}
+                        </button>
+                    </div>
+                </form>
+            </div>
         </div>
     );
 };

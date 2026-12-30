@@ -316,33 +316,26 @@ const Chat = () => {
     return (
 
         <div className="chat-container">
-
-            <h2>Chat</h2>
-
-
-            {/* Socket status */}
-
-            <p>
-
-                Socket:
-                {" "}
-
-                {isConnected
-                    ? "Connected"
-                    : "Disconnected"
-                }
-
-            </p>
+            <div className="page-heading chat-page-heading">
+                <div>
+                    <span className="eyebrow">Messages</span>
+                    <h1>Chat</h1>
+                </div>
+                <span className={`connection-pill ${isConnected ? "connected" : ""}`}>
+                    <span />
+                    {isConnected ? "Connected" : "Disconnected"}
+                </span>
+            </div>
 
 
             {/* No user selected */}
 
             {!selectedUser && (
-
-                <p>
-                    Select a user to start chatting
-                </p>
-
+                <div className="empty-state chat-empty">
+                    <div className="empty-icon">Chat</div>
+                    <h2>Select a conversation</h2>
+                    <p>Choose a person from Discover to start messaging.</p>
+                </div>
             )}
 
 
@@ -357,20 +350,23 @@ const Chat = () => {
                     =========================== */}
 
                     <div className="chat-header">
-
-                        <h3>
-                            {selectedUser.name}
-                        </h3>
-
-
-                        <p>
-
-                            {online
-                                ? "Online"
-                                : "Offline"
-                            }
-
-                        </p>
+                        <div className="chat-user">
+                            <div className="chat-avatar">
+                                {selectedUser.name
+                                    ?.split(" ")
+                                    .map((part) => part[0])
+                                    .join("")
+                                    .slice(0, 2)
+                                    .toUpperCase() || "ME"}
+                            </div>
+                            <div>
+                                <h3>{selectedUser.name}</h3>
+                                <p>
+                                    <span className={online ? "online-dot" : "offline-dot"} />
+                                    {online ? "Online" : "Offline"}
+                                </p>
+                            </div>
+                        </div>
 
                     </div>
 
@@ -473,6 +469,7 @@ const Chat = () => {
 
 
                         <button
+                            className="chat-send"
                             onClick={sendMessage}
                             disabled={
                                 !isConnected ||

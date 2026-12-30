@@ -113,42 +113,68 @@ const Sessions = () => {
     }
 
     return (
-        <div className="sessions-container">
-            <h2>My Sessions</h2>
+        <div className="page-container sessions-container">
+            <div className="page-heading">
+                <div>
+                    <span className="eyebrow">Learning plan</span>
+                    <h1>My Sessions</h1>
+                    <p>Manage requests, upcoming exchanges, and completed sessions.</p>
+                </div>
+            </div>
 
-            {error && <p className="error">{error}</p>}
-            {message && <p className="success">{message}</p>}
+            {error && <p className="alert error">{error}</p>}
+            {message && <p className="alert success">{message}</p>}
 
             {selectedMentor && (
                 <form
                     className="booking-form"
                     onSubmit={handleCreateSession}
                 >
-                    <h3>Book {selectedMentor.name}</h3>
-                    <input
-                        name="skill"
-                        value={booking.skill}
-                        onChange={handleBookingChange}
-                        placeholder="Skill to learn"
-                        required
-                    />
-                    <input
-                        name="sessionDate"
-                        type="datetime-local"
-                        value={booking.sessionDate}
-                        onChange={handleBookingChange}
-                        required
-                    />
-                    <input
-                        name="duration"
-                        type="number"
-                        min="15"
-                        max="240"
-                        value={booking.duration}
-                        onChange={handleBookingChange}
-                        required
-                    />
+                    <div className="booking-heading">
+                        <div>
+                            <span className="eyebrow">New request</span>
+                            <h3>Book a session with {selectedMentor.name}</h3>
+                        </div>
+                    </div>
+                    <div className="booking-grid">
+                        <div className="form-field">
+                            <label htmlFor="skill">Skill</label>
+                            <input
+                                id="skill"
+                                name="skill"
+                                value={booking.skill}
+                                onChange={handleBookingChange}
+                                placeholder="e.g. React"
+                                required
+                            />
+                        </div>
+                        <div className="form-field">
+                            <label htmlFor="sessionDate">Date and time</label>
+                            <input
+                                id="sessionDate"
+                                name="sessionDate"
+                                type="datetime-local"
+                                value={booking.sessionDate}
+                                onChange={handleBookingChange}
+                                required
+                            />
+                        </div>
+                        <div className="form-field">
+                            <label htmlFor="duration">Duration (minutes)</label>
+                            <input
+                                id="duration"
+                                name="duration"
+                                type="number"
+                                min="15"
+                                max="240"
+                                value={booking.duration}
+                                onChange={handleBookingChange}
+                                required
+                            />
+                        </div>
+                    </div>
                     <button
+                        className="button button-primary"
                         type="submit"
                         disabled={bookingLoading}
                     >
@@ -174,28 +200,46 @@ const Sessions = () => {
                             className="session-card"
                             key={session._id}
                         >
-                            <h3>{session.skill}</h3>
-                            <p>
-                                Mentor: {session.mentor?.name}
-                            </p>
-                            <p>
-                                Learner: {session.learner?.name}
-                            </p>
-                            <p>
-                                Date:{" "}
-                                {new Date(
-                                    session.sessionDate
-                                ).toLocaleString()}
-                            </p>
-                            <p>
-                                Duration: {session.duration} minutes
-                            </p>
-                            <p>Status: {session.status}</p>
+                            <div className="session-card-header">
+                                <div>
+                                    <span className="session-label">Skill exchange</span>
+                                    <h3>{session.skill}</h3>
+                                </div>
+                                <span className={`status-pill status-${session.status}`}>
+                                    {session.status}
+                                </span>
+                            </div>
+                            <div className="session-details">
+                                <div>
+                                    <span>Mentor</span>
+                                    <strong>{session.mentor?.name}</strong>
+                                </div>
+                                <div>
+                                    <span>Learner</span>
+                                    <strong>{session.learner?.name}</strong>
+                                </div>
+                                <div>
+                                    <span>Date</span>
+                                    <strong>
+                                        {new Date(
+                                            session.sessionDate
+                                        ).toLocaleString([], {
+                                            dateStyle: "medium",
+                                            timeStyle: "short"
+                                        })}
+                                    </strong>
+                                </div>
+                                <div>
+                                    <span>Duration</span>
+                                    <strong>{session.duration} minutes</strong>
+                                </div>
+                            </div>
 
                             {session.status === "pending" &&
                                 isMentor && (
                                     <>
                                         <button
+                                            className="button button-primary"
                                             onClick={() =>
                                                 handleAction(
                                                     acceptSession,
@@ -206,6 +250,7 @@ const Sessions = () => {
                                             Accept
                                         </button>
                                         <button
+                                            className="button button-danger"
                                             onClick={() =>
                                                 handleAction(
                                                     rejectSession,
@@ -222,6 +267,7 @@ const Sessions = () => {
                                 session.status === "scheduled") &&
                                 (isMentor || isLearner) && (
                                     <button
+                                        className="button button-primary"
                                         onClick={() =>
                                             handleAction(
                                                 completeSession,

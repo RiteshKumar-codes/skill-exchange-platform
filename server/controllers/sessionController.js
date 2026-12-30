@@ -86,7 +86,7 @@ const createSession = async (req, res) => {
         });
 
         await Notification.create({
-            recipient: learner,
+            recipient: mentor,
             message: `${req.user.name} requested a session for ${skill.trim()}`,
             type: "session"
         });
@@ -94,7 +94,7 @@ const createSession = async (req, res) => {
         const io = req.app.get("io");
 
         const socketId = connectedUsers.get(
-            learner.toString()
+            mentor.toString()
         );
 
         if (socketId) {

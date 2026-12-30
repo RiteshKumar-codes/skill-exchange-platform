@@ -13,7 +13,7 @@ import Profile from "./pages/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
 import Search from "./pages/Search";
 import Chat from "./pages/Chat";
-import Notifications from "./pages/notifications";
+import Notifications from "./pages/Notifications";
 import Sessions from "./pages/Sessions";
 
 const App = () => {
@@ -22,58 +22,48 @@ const App = () => {
     <BrowserRouter>
 
       <Navbar />
-
-      <Routes>
-        <Route
-          path="/"
-          element={<Home />}
-        />
-
-        <Route
-          path="/login"
-          element={<Login />}
-        />
-
-        <Route
-          path="/register"
-          element={<Register />}
-        />
-
-        <Route element={<ProtectedRoute />}>
+      <main className="app-main">
+        <Routes>
           <Route
-            path="/profile"
-            element={<Profile />}
-          />
-
-          <Route
-            path="/chat"
-            element={<Chat />}
-          />
-
-          <Route
-            path="/notifications"
-            element={<Notifications />}
+            path="/"
+            element={<Home />}
           />
           <Route
-            path="/sessions"
-            element={<Sessions />}
+            path="/login"
+            element={<Login />}
           />
-        </Route>
-
-        <Route
-          path="*"
-          element={<NotFound />}
-        />
-
-        <Route
-          element={<ProtectedRoute />}
-        >
           <Route
-            path="/search"
-            element={<Search />}
+            path="/register"
+            element={<Register />}
           />
-        </Route>
-      </Routes>
+          <Route element={<ProtectedRoute />}>
+            <Route
+              path="/profile"
+              element={<Profile />}
+            />
+            <Route
+              path="/chat"
+              element={<Chat />}
+            />
+            <Route
+              path="/notifications"
+              element={<Notifications />}
+            />
+            <Route
+              path="/sessions"
+              element={<Sessions />}
+            />
+            <Route
+              path="/search"
+              element={<Search />}
+            />
+          </Route>
+          <Route
+            path="*"
+            element={<NotFound />}
+          />
+        </Routes>
+      </main>
     </BrowserRouter>
   )
 }

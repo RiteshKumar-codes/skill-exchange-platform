@@ -81,6 +81,7 @@ const ReviewForm = ({ sessionId, onSuccess }) => {
             {message && <p className="success">{message}</p>}
 
             <button
+                className="button button-primary"
                 type="submit"
                 disabled={loading}
             >

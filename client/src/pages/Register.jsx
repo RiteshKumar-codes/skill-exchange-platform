@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { register } from "../services/authService";
@@ -55,10 +55,15 @@ import { register } from "../services/authService";
 
 
   return (
-    <div>
-        <h1>Create Account</h1>
+    <section className="auth-page">
+      <div className="auth-card">
+        <div className="auth-heading">
+          <span className="eyebrow">Join the community</span>
+          <h1>Create your account</h1>
+          <p>Share what you know and learn something new.</p>
+        </div>
 
-                <form onSubmit={handleSubmit}>
+        <form className="auth-form" onSubmit={handleSubmit}>
                 <label htmlFor="name">Name</label>
                 <input
                     id="name"
@@ -113,7 +118,8 @@ import { register } from "../services/authService";
                 Already have an account?{" "}
                 <Link to="/login">Login</Link>
             </p>
-    </div>
+      </div>
+    </section>
   )
 }
 

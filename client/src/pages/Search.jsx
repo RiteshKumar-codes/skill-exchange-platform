@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
 import { searchUsers } from "../services/searchService";
 import {
@@ -30,8 +30,8 @@ const Search = () => {
 
     const [message, setMessage] = useState("");
 
-    const fetchUsers = async (
-        selectedPage = page
+    const fetchUsers = useCallback(async (
+        selectedPage = 1
     ) => {
         try {
             setLoading(true);
@@ -89,11 +89,15 @@ const Search = () => {
         } finally {
             setLoading(false);
         }
-    };
+    }, [filters]);
 
     useEffect(() => {
-        fetchUsers(1);
-    }, []);
+        const timeoutId = window.setTimeout(() => {
+            fetchUsers(1);
+        }, 250);
+
+        return () => window.clearTimeout(timeoutId);
+    }, [fetchUsers]);
 
     const handleChange = (event) => {
         const {
@@ -159,11 +163,14 @@ const Search = () => {
     };
 
     return (
-        <div className="search-container">
-
-            <h1>
-                Find People
-            </h1>
+        <div className="page-container search-container">
+            <div className="page-heading">
+                <div>
+                    <span className="eyebrow">Community</span>
+                    <h1>Discover people</h1>
+                    <p>Find people who can teach you or learn from you.</p>
+                </div>
+            </div>
 
             <form
                 onSubmit={handleSearch}
